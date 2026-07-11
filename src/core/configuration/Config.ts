@@ -448,6 +448,19 @@ export class Config {
           upgradable: true,
         };
         break;
+      case UnitType.NavalMine:
+        info = {
+          cost: this.costWrapper(
+            (numUnits: number) => {
+              if (numUnits < 1) return 50_000;
+              if (numUnits <= 7) return 100_000;
+              return 1_000_000;
+            },
+            UnitType.NavalMine,
+          ),
+          constructionDuration: this.instantBuild() ? 0 : 5 * 10,
+        };
+        break;
       case UnitType.Train:
         info = {
           cost: () => 0n,

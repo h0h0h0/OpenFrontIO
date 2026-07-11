@@ -148,6 +148,7 @@ export interface PublicGameModifiers {
   isSAMsDisabled?: boolean;
   isPeaceTime?: boolean;
   isWaterNukes?: boolean;
+  isMinesDisabled?: boolean;
 }
 
 export interface UnitInfo {
@@ -184,6 +185,7 @@ export enum UnitType {
   MIRVWarhead = "MIRV Warhead",
   Train = "Train",
   Factory = "Factory",
+  NavalMine = "Naval Mine",
 }
 
 export enum TrainType {
@@ -213,6 +215,7 @@ export const Structures = unitTypeGroup([
   UnitType.MissileSilo,
   UnitType.Port,
   UnitType.Factory,
+  UnitType.NavalMine,
 ] as const);
 
 export const BuildMenus = unitTypeGroup([
@@ -289,6 +292,8 @@ export interface UnitParamsMap {
   [UnitType.MIRVWarhead]: {
     targetTile?: number;
   };
+
+  [UnitType.NavalMine]: Record<string, never>;
 }
 
 // Type helper to get params type for a specific unit type

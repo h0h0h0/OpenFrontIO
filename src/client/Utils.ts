@@ -220,6 +220,12 @@ export function getActiveModifiers(
       badgeKey: "public_game_modifier.water_nukes",
     });
   }
+  if (modifiers.isMinesDisabled) {
+    result.push({
+      labelKey: "public_game_modifier.mines_disabled_label",
+      badgeKey: "public_game_modifier.mines_disabled",
+    });
+  }
   return result;
 }
 

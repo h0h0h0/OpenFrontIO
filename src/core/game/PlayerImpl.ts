@@ -1410,6 +1410,8 @@ export class PlayerImpl implements Player {
       case UnitType.City:
       case UnitType.Factory:
         return this.landBasedStructureSpawn(targetTile, validTiles);
+      case UnitType.NavalMine:
+        return this.waterBasedStructureSpawn(targetTile, validTiles);
       default:
         assertNever(unitType);
     }
@@ -1559,6 +1561,29 @@ export class PlayerImpl implements Player {
         this.mg.euclideanDistSquared(b, tile),
     );
     return valid;
+  }
+
+  waterBasedStructureSpawn(
+    tile: TileRef,
+    validTiles: TileRef[] | null = null,
+  ): TileRef | false {
+    if (!this.mg.isWater(tile)) {
+      return false;
+    }
+    // Check min-distance from other structures on water.
+    const nearbyUnits = this.mg.nearbyUnits(
+      tile,
+      this.mg.config().structureMinDist(),
+      Structures.types,
+      undefined,
+      true,
+    );
+    for (const { unit } of nearbyUnits) {
+      if (this.mg.euclideanDistSquared(unit.tile(), tile) < this.mg.config().structureMinDist() ** 2) {
+        return false;
+      }
+    }
+    return tile;
   }
 
   tradeShipSpawn(targetTile: TileRef): TileRef | false {

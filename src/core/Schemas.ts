@@ -328,6 +328,7 @@ export const GameConfigSchema = z.object({
       isSAMsDisabled: z.boolean().optional(),
       isPeaceTime: z.boolean().optional(),
       isWaterNukes: z.boolean().optional(),
+      isMinesDisabled: z.boolean().optional(),
     })
     .optional(),
   nations: z

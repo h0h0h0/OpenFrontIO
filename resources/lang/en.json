@@ -78,6 +78,7 @@
       "hydrogen_bomb": "Large explosion",
       "mirv": "Huge explosion, only targets selected player",
       "missile_silo": "Used to launch nukes",
+      "naval_mine": "Damages enemy ships that pass near it",
       "port": "Sends trade ships to generate gold",
       "sam_launcher": "Defends against incoming nukes",
       "warship": "Captures trade ships, destroys ships and boats"
@@ -1246,6 +1247,8 @@
     "disable_alliances_label": "Alliances",
     "gold_multiplier": "x{amount} Gold Multiplier",
     "hard_nations": "Hard Nations",
+    "mines_disabled": "No Naval Mines",
+    "mines_disabled_label": "Naval Mines",
     "nukes_disabled": "Nukes Disabled",
     "nukes_disabled_label": "Nukes",
     "peace_time": "4min Peace",
@@ -1436,6 +1439,7 @@
     "hydrogen_bomb": "Hydrogen Bomb",
     "mirv": "MIRV",
     "missile_silo": "Missile Silo",
+    "naval_mine": "Naval Mine",
     "port": "Port",
     "sam_launcher": "SAM Launcher",
     "warship": "Warship"

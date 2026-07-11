@@ -78,7 +78,8 @@ type ModifierKey =
   | "isNukesDisabled"
   | "isSAMsDisabled"
   | "isPeaceTime"
-  | "isWaterNukes";
+  | "isWaterNukes"
+  | "isMinesDisabled";
 
 // Each entry represents one "ticket" in the pool. More tickets = higher chance of selection.
 // Weights are roughly informed by the community "favorite modifier" poll.
@@ -96,6 +97,7 @@ const SPECIAL_MODIFIER_POOL: ModifierKey[] = [
   ...Array<ModifierKey>(1).fill("isSAMsDisabled"),
   ...Array<ModifierKey>(1).fill("isPeaceTime"),
   ...Array<ModifierKey>(4).fill("isWaterNukes"),
+  ...Array<ModifierKey>(1).fill("isMinesDisabled"),
 ];
 
 // Maps where water nukes have a higher chance on top of the normal pool
@@ -258,6 +260,7 @@ export class MapPlaylist {
       isSAMsDisabled,
       isPeaceTime,
       isWaterNukes,
+      isMinesDisabled,
     } = poolResult;
     if (boostWaterNukes) {
       isWaterNukes = true;
@@ -284,7 +287,8 @@ export class MapPlaylist {
           !isNukesDisabled &&
           !isSAMsDisabled &&
           !isPeaceTime &&
-          !isWaterNukes
+          !isWaterNukes &&
+          !isMinesDisabled
         ) {
           excludedModifiers.push("isCrowded");
           const fallback = this.getRandomSpecialGameModifiers(
@@ -301,6 +305,7 @@ export class MapPlaylist {
             isSAMsDisabled,
             isPeaceTime,
             isWaterNukes,
+            isMinesDisabled,
           } = fallback);
           ({ isHardNations } = fallback);
         }
@@ -334,6 +339,9 @@ export class MapPlaylist {
     if (isSAMsDisabled) {
       disabledUnits.push(UnitType.SAMLauncher);
     }
+    if (isMinesDisabled) {
+      disabledUnits.push(UnitType.NavalMine);
+    }
 
     // 4min peace = 240s = 2400 ticks
     const peaceTimeDuration = isPeaceTime ? 240 * 10 : undefined;
@@ -357,6 +365,7 @@ export class MapPlaylist {
         isSAMsDisabled,
         isPeaceTime,
         isWaterNukes,
+        isMinesDisabled,
       },
       startingGold,
       goldMultiplier,
@@ -561,6 +570,7 @@ export class MapPlaylist {
       isSAMsDisabled: selected.has("isSAMsDisabled") || undefined,
       isPeaceTime: selected.has("isPeaceTime") || undefined,
       isWaterNukes: selected.has("isWaterNukes") || undefined,
+      isMinesDisabled: selected.has("isMinesDisabled") || undefined,
     };
   }
 
